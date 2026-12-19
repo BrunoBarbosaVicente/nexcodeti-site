@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartão de Visita NexCode TI - A4 Pronto para Impressão (v3 Modernizado)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      background-color: #05102a;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(29, 91, 191, 0.12) 0%, transparent 50%);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 50px;
+      min-height: 100vh;
+    }
+
+    /* Painel de Controle Superior (Oculto na impressão) */
+    .control-panel {
+      width: 100%;
+      max-width: 920px;
+      background: rgba(11, 35, 90, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin: 24px auto;
+      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-logo-icon {
+      width: 38px;
+      height: 34px;
+      color: #38bdf8;
+    }
+
+    .panel-title-box h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .panel-title-box h1 span {
+      color: #38bdf8;
+    }
+
+    .panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #cbd5e1;
+    }
+
+    .field-group input {
+      background: rgba(13, 27, 62, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .field-group input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      height: 40px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-print:hover {
+      background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-print svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .page-label-container {
+      width: 210mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 8px 0;
+    }
+
+    .page-label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .page-specs {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* Folha A4 exata: 210mm x 297mm */
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    /* Grade 2x5 = 10 cartões de 90mm x 50mm */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 90mm);
+      grid-template-rows: repeat(5, 50mm);
+      gap: 2mm;
+    }
+
+    /* Slot com linhas de corte discretas */
+    .card-slot {
+      width: 90mm;
+      height: 50mm;
+      position: relative;
+      border: 0.15mm dashed rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+    }
+
+    /* ----------------------------------------------------
+       FRENTE DO CARTÃO (Estilo Modernizado NexCode TI)
+       ---------------------------------------------------- */
+    .card-front {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #0b235a;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Padrão de circuitos e malha técnica no fundo azul */
+    .tech-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 0.5px, transparent 0.5px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 0.5px, transparent 0.5px);
+      background-size: 4.5mm 4.5mm;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .tech-glow-orb {
+      position: absolute;
+      top: -10mm;
+      right: -10mm;
+      width: 35mm;
+      height: 35mm;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Lado Branco Angular (ajustado para 30.5mm dando folga para e-mails longos) */
+    .front-left-panel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 30.5mm;
+      background: #ffffff;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3.8mm 1.2mm 3.8mm 2.2mm;
+    }
+
+    /* Divisor angular tecnológico */
+    .front-divider-shape {
+      position: absolute;
+      top: 0;
+      left: 30.3mm;
+      bottom: 0;
+      width: 3.2mm;
+      background: #ffffff;
+      clip-path: polygon(0 0, 100% 0, 30% 100%, 0 100%);
+      z-index: 4;
+    }
+
+    .front-divider-accent {
+      position: absolute;
+      top: 0;
+      left: 31.1mm;
+      bottom: 0;
+      width: 1.3mm;
+      background: linear-gradient(180deg, #38bdf8 0%, #1d5bbf 100%);
+      clip-path: polygon(0 0, 100% 0, 40% 100%, 0 100%);
+      opacity: 0.95;
+      z-index: 3;
+    }
+
+    .front-logo-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .front-logo-svg {
+      width: 13mm;
+      height: 11.4mm;
+      margin-bottom: 1.2mm;
+    }
+
+    .front-brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8.4pt;
+      font-weight: 800;
+      color: #0b235a;
+      letter-spacing: -0.3px;
+      line-height: 1;
+    }
+
+    .front-brand-name span {
+      color: #0284c7;
+    }
+
+    .front-brand-sub {
+      font-size: 4.6pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      margin-top: 0.6mm;
+    }
+
+    .front-left-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5mm;
+    }
+
+    .front-brand-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 4.9pt;
+      font-weight: 700;
+      color: #0284c7;
+    }
+
+    .front-location-tag {
+      font-size: 4.6pt;
+      font-weight: 600;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      gap: 0.5mm;
+    }
+
+    .front-location-tag svg {
+      width: 1.2mm;
+      height: 1.5mm;
+    }
+
+    /* Conteúdo Lado Azul da Frente */
+    .front-right-content {
+      position: relative;
+      z-index: 5;
+      margin-left: 33.5mm;
+      width: 56.5mm;
+      height: 100%;
+      padding: 3.6mm 2.8mm 3.2mm 1mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .person-header {
+      border-left: 0.8mm solid #38bdf8;
+      padding-left: 2.2mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .person-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10pt;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      letter-spacing: -0.1px;
+    }
+
+    .person-role {
+      font-size: 5.2pt;
+      font-weight: 500;
+      color: #38bdf8;
+      margin-top: 0.6mm;
+      line-height: 1.2;
+    }
+
+    .person-tagline {
+      font-size: 4.4pt;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 1mm;
+    }
+
+    .front-bottom-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5mm;
+      width: 100%;
+    }
+
+    /* Lista de contatos ajustada para e-mail longo */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5mm;
+      margin-bottom: 0.4mm;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.1mm;
+      font-size: 5.0pt;
+      font-weight: 500;
+      letter-spacing: -0.1px;
+      color: #f1f5f9;
+      white-space: nowrap;
+    }
+
+    .contact-icon {
+      width: 2.9mm;
+      height: 2.9mm;
+      border-radius: 0.7mm;
+      background: rgba(56, 189, 248, 0.12);
+      border: 0.2mm solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg {
+      width: 1.7mm;
+      height: 1.7mm;
+    }
+
+    /* Bloco QR Code */
+    .qr-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .qr-white-box {
+      background: #ffffff;
+      padding: 0.75mm;
+      border-radius: 1.2mm;
+      box-shadow: 0 1mm 2.5mm rgba(2, 6, 23, 0.4);
+      border: 0.25mm solid rgba(56, 189, 248, 0.3);
+      width: 15.5mm;
+      height: 15.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-white-box svg {
+      width: 13.9mm;
+      height: 13.9mm;
+      display: block;
+    }
+
+    .qr-caption {
+      font-size: 4.3pt;
+      font-weight: 600;
+      color: #38bdf8;
+      margin-top: 0.7mm;
+      text-align: center;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .qr-phone-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 5.2pt;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.4mm;
+      letter-spacing: -0.15px;
+      display: flex;
+      align-items: center;
+      gap: 0.5mm;
+      white-space: nowrap;
+    }
+
+    .wa-dot {
+      width: 1.2mm;
+      height: 1.2mm;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 1.5mm #10b981;
+    }
+
+    /* ----------------------------------------------------
+       VERSO DO CARTÃO (Cyber Circuit & Logo)
+       ---------------------------------------------------- */
+    .card-back {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #07153a 0%, #0b235a 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .back-circuit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    .back-center {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .back-logo-svg {
+      width: 22mm;
+      height: 19.5mm;
+      margin-bottom: 1.8mm;
+      filter: drop-shadow(0 0 2mm rgba(56, 189, 248, 0.4));
+    }
+
+    .back-brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5pt;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+      line-height: 1;
+    }
+
+    .back-brand-name span {
+      color: #38bdf8;
+    }
+
+    .back-tagline {
+      font-size: 4.8pt;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-top: 1.2mm;
+      display: flex;
+      align-items: center;
+      gap: 1.2mm;
+    }
+
+    .back-tagline-bullet {
+      width: 0.8mm;
+      height: 0.8mm;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    .back-bottom-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 5.6pt;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-top: 2.5mm;
+      background: rgba(56, 189, 248, 0.1);
+      border: 0.2mm solid rgba(56, 189, 248, 0.3);
+      padding: 0.5mm 2.2mm;
+      border-radius: 0.8mm;
+    }
+
+    /* Marcas de registro / micro-detalhes de design */
+    .tech-crosshair {
+      position: absolute;
+      width: 2mm;
+      height: 2mm;
+      border: 0.15mm solid rgba(56, 189, 248, 0.35);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .cross-tl { top: 2mm; left: 2mm; border-right: none; border-bottom: none; }
+    .cross-tr { top: 2mm; right: 2mm; border-left: none; border-bottom: none; }
+    .cross-bl { bottom: 2mm; left: 2mm; border-right: none; border-top: none; }
+    .cross-br { bottom: 2mm; right: 2mm; border-left: none; border-top: none; }
+
+    /* Configuração Exclusiva para Impressão A4 */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        padding: 0 !important;
+      }
+      .control-panel, .page-label-container {
+        display: none !important;
+      }
+      .a4-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Painel de Edição Rápida antes de Imprimir -->
+  <div class="control-panel">
+    <div class="panel-header">
+      <div class="panel-title-wrapper">
+        <svg class="panel-logo-icon" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 6H58V40H6V6Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M24 40L21 50H43L40 40" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 50H48" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M6 14H20V19H30" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32.5" cy="19" r="2.5" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M6 21H12" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="14.5" cy="21" r="2.5" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M6 28H22V34H30V26H43" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="45.5" cy="26" r="2.5" stroke="#38bdf8" stroke-width="2.5"/>
+          <path d="M6 34H15" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="17.5" cy="34" r="2.5" stroke="#38bdf8" stroke-width="2.5"/>
+        </svg>
+        <div class="panel-title-box">
+          <h1>NexCode <span>TI</span> — Gerador de Cartão de Visita</h1>
+        </div>
+      </div>
+      <div class="panel-badge">
+        <span class="wa-dot"></span> Pronto para Impressão A4
+      </div>
+    </div>
+    <p class="panel-desc">
+      Versão modernizada em conformidade com o novo site. Insira os dados abaixo: os 10 cartões e o <strong>QR Code offline integrado</strong> atualizam instantaneamente. Recomendado papel <strong>Matte/Opaline 200g–240g</strong>, escala 100% (sem margens adicionais).
+    </p>
+    <div class="controls-grid">
+      <div class="field-group">
+        <label for="inputPhone">WhatsApp (com DDD)</label>
+        <input type="text" id="inputPhone" value="(15) 99198-3281" placeholder="(15) 99999-9999">
+      </div>
+      <div class="field-group">
+        <label for="inputDomain">Site / Domínio</label>
+        <input type="text" id="inputDomain" value="nexcodeti.com.br">
+      </div>
+      <div class="field-group">
+        <label for="inputEmail">E-mail de Contato</label>
+        <input type="text" id="inputEmail" value="orcamento@nexcodeti.com.br">
+      </div>
+      <div class="field-group">
+        <label for="inputInsta">Instagram</label>
+        <input type="text" id="inputInsta" value="@nexcodeti">
+      </div>
+      <button class="btn-print" onclick="window.print()">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.617 0-1.11-.476-1.12-1.093L6.34 18m11.32 0h-11.32M9 11V5.25A2.25 2.25 0 0111.25 3h1.5A2.25 2.25 0 0115 5.25V11m-6 0h6"/>
+        </svg>
+        Imprimir / Salvar PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- PÁGINA 1: FRENTE (10 Cartões 9x5 cm) -->
+  <div class="page-label-container">
+    <div class="page-label">Página 1 de 2 — Frente (10 Cartões 9,0 x 5,0 cm)</div>
+    <div class="page-specs">A4 • 210 x 297 mm • 2x5 Unidades</div>
+  </div>
+  <div class="a4-sheet">
+    <div class="cards-grid" id="frontGrid"></div>
+  </div>
+
+  <!-- PÁGINA 2: VERSO (10 Cartões 9x5 cm) -->
+  <div class="page-label-container">
+    <div class="page-label">Página 2 de 2 — Verso (10 Cartões 9,0 x 5,0 cm)</div>
+    <div class="page-specs">A4 • 210 x 297 mm • 2x5 Unidades</div>
+  </div>
+  <div class="a4-sheet">
+    <div class="cards-grid" id="backGrid"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       Gerador QR Code 100% Offline em JavaScript Puro -> Renderizado em SVG Vetorial
+       Garante leitura imediata na câmera e nitidez máxima na impressão
+       ========================================================================= */
+    const QRCodeSVG = (function() {
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x; EXP[i + 255] = x; LOG[x] = i;
+        x <<= 1; if (x & 256) x ^= 285;
+      }
+      function gfMul(a, b) { return (a && b) ? EXP[LOG[a] + LOG[b]] : 0; }
+      function rsGenPoly(deg) {
+        let p = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(p.length + 1).fill(0);
+          for (let j = 0; j < p.length; j++) {
+            next[j] ^= p[j];
+            next[j + 1] ^= gfMul(p[j], EXP[i]);
+          }
+          p = next;
+        }
+        return p;
+      }
+      function rsEncode(data, ecLen) {
+        const gen = rsGenPoly(ecLen);
+        const res = new Uint8Array(data.length + ecLen);
+        res.set(data);
+        for (let i = 0; i < data.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      const VERSIONS = [
+        null,
+        [1, 16, 10, 1, []],
+        [2, 28, 16, 1, [6, 18]],
+        [3, 44, 26, 1, [6, 22]],
+        [4, 64, 18, 2, [6, 26]],
+        [5, 86, 24, 2, [6, 30]],
+        [6, 108, 16, 4, [6, 34]]
+      ];
+
+      function encodeText(text) {
+        const bytes = new TextEncoder().encode(text);
+        let ver = 1;
+        while (ver <= 6 && bytes.length + 2 > VERSIONS[ver][1]) ver++;
+        if (ver > 6) ver = 6;
+        const [, totalData, ecPerBlock, numBlocks, align] = VERSIONS[ver];
+        const size = ver * 4 + 17;
+
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        for (let i = 0; i < Math.min(bytes.length, totalData - 2); i++) pushBits(bytes[i], 8);
+        pushBits(0, Math.min(4, totalData * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+        const padBytes = [0xEC, 0x11];
+        let pIdx = 0;
+        while (bits.length < totalData * 8) {
+          pushBits(padBytes[pIdx++ % 2], 8);
+        }
+
+        const dataBytes = new Uint8Array(totalData);
+        for (let i = 0; i < totalData; i++) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
+          dataBytes[i] = b;
+        }
+
+        const blockLen = Math.floor(totalData / numBlocks);
+        const extraBlocks = totalData % numBlocks;
+        const dataBlocks = [], ecBlocks = [];
+        let offset = 0;
+        for (let b = 0; b < numBlocks; b++) {
+          const len = blockLen + (b >= numBlocks - extraBlocks ? 1 : 0);
+          const slice = dataBytes.slice(offset, offset + len);
+          offset += len;
+          dataBlocks.push(slice);
+          ecBlocks.push(rsEncode(slice, ecPerBlock));
+        }
+
+        const interleaved = [];
+        const maxDataLen = blockLen + (extraBlocks > 0 ? 1 : 0);
+        for (let i = 0; i < maxDataLen; i++) {
+          for (let b = 0; b < numBlocks; b++) if (i < dataBlocks[b].length) interleaved.push(dataBlocks[b][i]);
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < numBlocks; b++) interleaved.push(ecBlocks[b][i]);
+        }
+
+        const mod = Array.from({ length: size }, () => new Int8Array(size));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const setFunc = (r, c, v) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            mod[r][c] = v ? 1 : -1;
+            isFunc[r][c] = 1;
+          }
+        };
+
+        const drawFinder = (r, c) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const inInner = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+              const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+              setFunc(r + dr, c + dc, inOuter && (onBorder || inInner));
+            }
+          }
+        };
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        for (let i = 0; i < align.length; i++) {
+          for (let j = 0; j < align.length; j++) {
+            const r = align[i], c = align[j];
+            if (isFunc[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                setFunc(r + dr, c + dc, Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0));
+              }
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
+          if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
+        }
+        setFunc(size - 8, 8, 1);
+
+        for (let i = 0; i < 9; i++) {
+          if (!isFunc[8][i]) setFunc(8, i, 0);
+          if (!isFunc[i][8]) setFunc(i, 8, 0);
+        }
+        for (let i = 0; i < 8; i++) {
+          if (!isFunc[8][size - 1 - i]) setFunc(8, size - 1 - i, 0);
+          if (!isFunc[size - 1 - i][8]) setFunc(size - 1 - i, 8, 0);
+        }
+
+        const allBits = [];
+        for (const byte of interleaved) {
+          for (let i = 7; i >= 0; i--) allBits.push((byte >> i) & 1);
+        }
+        let bitIdx = 0, up = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            const r = up ? size - 1 - vert : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!isFunc[r][c]) {
+                let bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+                if ((r + c) % 2 === 0) bit ^= 1;
+                mod[r][c] = bit ? 1 : -1;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        const fmt = 0x5412;
+        for (let i = 0; i <= 5; i++) setFunc(8, i, (fmt >> (14 - i)) & 1);
+        setFunc(8, 7, (fmt >> 8) & 1);
+        setFunc(8, 8, (fmt >> 7) & 1);
+        setFunc(7, 8, (fmt >> 6) & 1);
+        for (let i = 9; i <= 14; i++) setFunc(14 - i, 8, (fmt >> (14 - i)) & 1);
+        for (let i = 0; i <= 7; i++) setFunc(size - 1 - i, 8, (fmt >> (14 - i)) & 1);
+        for (let i = 8; i <= 14; i++) setFunc(8, size - 15 + i, (fmt >> (14 - i)) & 1);
+
+        let rects = '';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (mod[r][c] === 1) {
+              rects += `<rect x="${c}" y="${r}" width="1" height="1"/>`;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#ffffff"/><g fill="#0b235a">${rects}</g></svg>`;
+      }
+
+      return { toSVG: encodeText };
+    })();
+
+    const frontGrid = document.getElementById('frontGrid');
+    const backGrid = document.getElementById('backGrid');
+
+    function createFrontCardHTML(index) {
+      return `
+        <div class="card-slot">
+          <div class="card-front">
+            <div class="tech-grid-overlay"></div>
+            <div class="tech-glow-orb"></div>
+
+            <!-- Lado Esquerdo Branco Angular -->
+            <div class="front-left-panel">
+              <div class="front-logo-box">
+                <svg class="front-logo-svg" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 6H58V40H6V6Z" stroke="#0b235a" stroke-width="3.6" stroke-linejoin="round"/>
+                  <path d="M24 40L21 50H43L40 40" stroke="#0b235a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 50H48" stroke="#0b235a" stroke-width="3.6" stroke-linecap="round"/>
+                  <path d="M6 14H20V19H30" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="32.5" cy="19" r="2.5" stroke="#0284c7" stroke-width="2.5"/>
+                  <path d="M6 21H12" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="14.5" cy="21" r="2.5" stroke="#0284c7" stroke-width="2.5"/>
+                  <path d="M6 28H22V34H30V26H43" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="45.5" cy="26" r="2.5" stroke="#0284c7" stroke-width="2.5"/>
+                  <path d="M6 34H15" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round"/>
+                  <circle cx="17.5" cy="34" r="2.5" stroke="#0284c7" stroke-width="2.5"/>
+                </svg>
+                <div class="front-brand-name">NexCode <span>TI</span></div>
+                <div class="front-brand-sub">Suporte &amp; TI</div>
+              </div>
+
+              <div class="front-left-bottom">
+                <div class="front-brand-domain js-domain">nexcodeti.com.br</div>
+                <div class="front-location-tag">
+                  <svg viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 0C2.686 0 0 2.686 0 6C0 10.5 6 16 6 16C6 16 12 10.5 12 6C12 2.686 9.314 0 6 0ZM6 8.5C4.619 8.5 3.5 7.381 3.5 6C3.5 4.619 4.619 3.5 6 3.5C7.381 3.5 8.5 4.619 8.5 6C8.5 7.381 7.381 8.5 6 8.5Z" fill="#64748b"/>
+                  </svg>
+                  Sorocaba - SP
+                </div>
+              </div>
+            </div>
+
+            <!-- Divisor Diagonal Técnico -->
+            <div class="front-divider-shape"></div>
+            <div class="front-divider-accent"></div>
+
+            <!-- Lado Direito Azul Moderno -->
+            <div class="front-right-content">
+              <div class="person-header">
+                <div class="person-name">Bruno Vicente</div>
+                <div class="person-role">Técnico em Informática / Engenheiro de Software</div>
+                <div class="person-tagline">Suporte • Consoles • Upgrades • Software</div>
+              </div>
+
+              <div class="front-bottom-row">
+                <!-- Contatos -->
+                <ul class="contact-list">
+                  <li class="contact-item">
+                    <span class="contact-icon">
+                      <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                    </span>
+                    <span class="js-domain">nexcodeti.com.br</span>
+                  </li>
+                  <li class="contact-item">
+                    <span class="contact-icon">
+                      <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </span>
+                    <span class="js-email">orcamento@nexcodeti.com.br</span>
+                  </li>
+                  <li class="contact-item">
+                    <span class="contact-icon">
+                      <svg fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/></svg>
+                    </span>
+                    <span class="js-insta">@nexcodeti</span>
+                  </li>
+                </ul>
+
+                <!-- QR Code WhatsApp -->
+                <div class="qr-column">
+                  <div class="qr-white-box js-qr-box"></div>
+                  <div class="qr-caption">WhatsApp Direto</div>
+                  <div class="qr-phone-number">
+                    <span class="wa-dot"></span>
+                    <span class="js-phone">(15) 99198-3281</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createBackCardHTML() {
+      return `
+        <div class="card-slot">
+          <div class="card-back">
+            <!-- Malha e circuitos vetoriais -->
+            <svg class="back-circuit-svg" viewBox="0 0 180 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="gridBack" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(56, 189, 248, 0.04)" stroke-width="0.5"/>
+                </pattern>
+                <linearGradient id="circGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#1d5bbf" stop-opacity="0.05"/>
+                </linearGradient>
+              </defs>
+              <rect width="180" height="100" fill="url(#gridBack)"/>
+
+              <!-- Trilhas esquerdas -->
+              <path d="M 0 15 L 25 15 L 35 25 L 35 45 L 20 60 L 0 60" stroke="url(#circGrad)" stroke-width="0.6"/>
+              <circle cx="35" cy="25" r="1" fill="#38bdf8"/>
+              <circle cx="20" cy="60" r="1" fill="#38bdf8"/>
+              <path d="M 0 75 L 30 75 L 45 60 L 45 85 L 30 95 L 0 95" stroke="url(#circGrad)" stroke-width="0.6"/>
+              <circle cx="45" cy="60" r="1" fill="#38bdf8"/>
+
+              <!-- Trilhas direitas -->
+              <path d="M 180 15 L 155 15 L 145 25 L 145 45 L 160 60 L 180 60" stroke="url(#circGrad)" stroke-width="0.6"/>
+              <circle cx="145" cy="25" r="1" fill="#38bdf8"/>
+              <circle cx="160" cy="60" r="1" fill="#38bdf8"/>
+              <path d="M 180 75 L 150 75 L 135 60 L 135 85 L 150 95 L 180 95" stroke="url(#circGrad)" stroke-width="0.6"/>
+              <circle cx="135" cy="60" r="1" fill="#38bdf8"/>
+            </svg>
+
+            <div class="tech-crosshair cross-tl"></div>
+            <div class="tech-crosshair cross-tr"></div>
+            <div class="tech-crosshair cross-bl"></div>
+            <div class="tech-crosshair cross-br"></div>
+
+            <div class="back-center">
+              <svg class="back-logo-svg" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 6H58V40H6V6Z" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M24 40L21 50H43L40 40" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 50H48" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M6 14H20V19H30" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32.5" cy="19" r="2.5" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M6 21H12" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="14.5" cy="21" r="2.5" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M6 28H22V34H30V26H43" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="45.5" cy="26" r="2.5" stroke="#ffffff" stroke-width="2.5"/>
+                <path d="M6 34H15" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="17.5" cy="34" r="2.5" stroke="#ffffff" stroke-width="2.5"/>
+              </svg>
+              <div class="back-brand-name">NexCode <span>TI</span></div>
+              <div class="back-tagline">
+                <span>Suporte Técnico</span>
+                <span class="back-tagline-bullet"></span>
+                <span>Consoles</span>
+                <span class="back-tagline-bullet"></span>
+                <span>Software</span>
+              </div>
+              <div class="back-bottom-domain js-domain">nexcodeti.com.br</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Inicializa a grade de 10 cartões
+    let frontHTML = '';
+    let backHTML = '';
+    for (let i = 0; i < 10; i++) {
+      frontHTML += createFrontCardHTML(i);
+      backHTML += createBackCardHTML();
+    }
+    frontGrid.innerHTML = frontHTML;
+    backGrid.innerHTML = backHTML;
+
+    function updateCards() {
+      const phoneRaw = document.getElementById('inputPhone').value.trim();
+      const domainVal = document.getElementById('inputDomain').value.trim();
+      const emailVal = document.getElementById('inputEmail').value.trim();
+      const instaVal = document.getElementById('inputInsta').value.trim();
+
+      document.querySelectorAll('.js-phone').forEach(el => el.textContent = phoneRaw);
+      document.querySelectorAll('.js-domain').forEach(el => el.textContent = domainVal);
+      document.querySelectorAll('.js-email').forEach(el => el.textContent = emailVal);
+      document.querySelectorAll('.js-insta').forEach(el => el.textContent = instaVal);
+
+      const digitsOnly = phoneRaw.replace(/\D/g, '');
+      const fullNumber = digitsOnly.startsWith('55') ? digitsOnly : '55' + digitsOnly;
+      const waLink = `https://wa.me/${fullNumber}`;
+      const svgMarkup = QRCodeSVG.toSVG(waLink);
+
+      document.querySelectorAll('.js-qr-box').forEach(box => {
+        box.innerHTML = svgMarkup;
+      });
+    }
+
+    ['inputPhone', 'inputDomain', 'inputEmail', 'inputInsta'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCards);
+    });
+
+    updateCards();
+  </script>
+</body>
+</html>
